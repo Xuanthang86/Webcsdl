@@ -13,3 +13,7 @@ coverage/
 
 # Historical D1 dump contains account credential hashes and should remain local only
 /d1-migration.sql
+
+# Repository uses npm (package-lock.json); prevent conflicting Bun lockfiles in Cloudflare Builds
+bun.lock
+bun.lockb
