@@ -3,6 +3,7 @@ import { BaseEntity, AggregatedStats, SystemConfig } from '../types';
 import { SearchHero } from './SearchHero';
 import { HomeOverviewDashboard } from './HomeOverviewDashboard';
 import { GrowthAnalytics } from './GrowthAnalytics';
+import { formatScienceTaskExecutionTime } from '../utils/scienceTaskFilters';
 import { 
   ArrowRight, 
   Lightbulb, 
@@ -188,11 +189,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs hover:shadow-md hover:border-teal-400 transition-all cursor-pointer flex flex-col justify-between group"
               >
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-mono text-teal-800 font-bold bg-teal-50 px-2 py-0.5 rounded border border-teal-200">
+                  <div className="flex flex-wrap items-start justify-between gap-2 text-xs">
+                    <span className="font-mono text-teal-800 font-bold bg-teal-50 px-2 py-0.5 rounded border border-teal-200 shrink-0 whitespace-nowrap">
                       {item.code || `NV-KHCN-00${idx + 1}`}
                     </span>
-                    <span className={`text-[11px] font-semibold px-2 py-0.5 rounded ${
+                    <span className={`text-[11px] font-semibold px-2 py-0.5 rounded leading-snug break-words min-w-0 ${
                       String(item.managementLevel || item.managingAgency || 'Cấp Thành phố').toLocaleLowerCase('vi').includes('cơ sở')
                         ? 'border border-emerald-300 bg-emerald-50 text-emerald-800'
                         : (String(item.managementLevel || item.managingAgency || 'Cấp Thành phố').toLocaleLowerCase('vi').includes('tỉnh') ||
@@ -220,7 +221,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     <div>
                       <span className="text-slate-400 font-medium">Thời gian thực hiện:</span>{' '}
                       <span className="font-mono font-medium text-slate-800">
-                        {item.executionTime || item.actualDuration || `${item.expectedStartDate || '2024'} - ${item.expectedEndDate || '2026'}`}
+                        {formatScienceTaskExecutionTime(item, 'Chưa cập nhật')}
                       </span>
                     </div>
                     <div>
@@ -267,11 +268,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs hover:shadow-md hover:border-amber-400 transition-all cursor-pointer flex flex-col justify-between group"
               >
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-mono text-amber-900 font-bold bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                  <div className="flex flex-wrap items-start justify-between gap-2 text-xs">
+                    <span className="font-mono text-amber-900 font-bold bg-amber-50 px-2 py-0.5 rounded border border-amber-200 shrink-0 whitespace-nowrap">
                       Năm công nhận: {item.recognitionYear || '2025'}
                     </span>
-                    <span className="text-[11px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">
+                    <span className="text-[11px] font-semibold text-slate-600 bg-slate-100 px-2 py-0.5 rounded leading-snug">
                       Cấp thành phố
                     </span>
                   </div>
@@ -343,11 +344,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 className="bg-white rounded-xl border border-slate-200 p-5 shadow-xs hover:shadow-md hover:border-purple-400 transition-all cursor-pointer flex flex-col justify-between group"
               >
                 <div className="space-y-3">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-mono text-purple-900 font-bold bg-purple-50 px-2 py-0.5 rounded border border-purple-200">
+                  <div className="flex flex-wrap items-start justify-between gap-2 text-xs">
+                    <span className="font-mono text-purple-900 font-bold bg-purple-50 px-2 py-0.5 rounded border border-purple-200 shrink-0 whitespace-nowrap">
                       {item.patentNumber || item.code || `SC-00${idx + 1}`}
                     </span>
-                    <span className="text-[11px] font-semibold text-purple-800 bg-purple-50 px-2 py-0.5 rounded border border-purple-200">
+                    <span className="text-[11px] font-semibold text-purple-800 bg-purple-50 px-2 py-0.5 rounded border border-purple-200 leading-snug">
                       {item.patentType || 'Bằng sáng chế'}
                     </span>
                   </div>
@@ -665,8 +666,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       className="bg-slate-50 hover:bg-white p-4 rounded-xl border border-slate-200 hover:border-cyan-400 transition-all cursor-pointer flex flex-col justify-between group"
                     >
                       <div className="space-y-2">
-                        <div className="flex items-center justify-between text-xs">
-                          <span className="hidden sm:inline font-mono text-cyan-900 font-bold bg-cyan-50 px-2 py-0.5 rounded border border-cyan-200">
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                          <span className="hidden sm:inline font-mono text-cyan-900 font-bold bg-cyan-50 px-2 py-0.5 rounded border border-cyan-200 shrink-0 whitespace-nowrap">
                             STT {idx + 1}
                           </span>
                           <span className="text-[11px] text-cyan-700 font-medium">Tổ chức trung gian</span>

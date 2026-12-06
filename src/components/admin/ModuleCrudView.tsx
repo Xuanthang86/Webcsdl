@@ -27,7 +27,7 @@ import {
 import * as XLSX from 'xlsx';
 import { AttachmentManagerModal } from '../AttachmentManagerModal';
 import { deliverFile } from '../../utils/fileDownload';
-import { getScienceTaskUnits, getScienceTaskYears, getScienceTaskLevel, matchesScienceTaskLevel, normalizeScienceTaskText } from '../../utils/scienceTaskFilters';
+import { formatScienceTaskExecutionTime, getScienceTaskUnits, getScienceTaskYears, getScienceTaskLevel, matchesScienceTaskLevel, normalizeScienceTaskText } from '../../utils/scienceTaskFilters';
 
 interface ModuleCrudViewProps {
   moduleType: ModuleType;
@@ -1015,7 +1015,12 @@ export const ModuleCrudView: React.FC<ModuleCrudViewProps> = ({
                         <div className="flex flex-wrap items-center gap-2 text-sm lg:text-[11px] text-slate-500 mt-1">
                           <span className="bg-teal-50 text-teal-700 px-1.5 py-0.2 rounded border border-teal-200">{({ national: 'Cấp Bộ', provincial: 'Cấp Tỉnh/Thành phố', local: 'Cấp Cơ sở', rural_mountain: 'Dự án nông thôn miền núi', unknown: 'Chưa xác định' } as const)[getScienceTaskLevel(item)]}</span>
                           {item.principalInvestigator && <span>Chủ nhiệm: <strong className="text-slate-700">{item.principalInvestigator}</strong></span>}
-                          {item.executionTime && <span className="text-slate-400">· {item.executionTime}</span>}
+                          {(() => {
+                            const formattedExecutionTime = formatScienceTaskExecutionTime(item, '');
+                            return formattedExecutionTime ? (
+                              <span className="text-slate-400">· {formattedExecutionTime}</span>
+                            ) : null;
+                          })()}
                         </div>
                       )}
 
@@ -1429,7 +1434,7 @@ export const ModuleCrudView: React.FC<ModuleCrudViewProps> = ({
                           type="text"
                           value={extraFields.executionTime || ''}
                           onChange={(e) => setExtra('executionTime', e.target.value)}
-                          placeholder="VD: 2023 - 2025 hoặc 24 tháng"
+                          placeholder="VD: 06/12/2025 - 06/12/2026 (12 tháng) hoặc 2025 - 2026"
                           className="w-full h-9 px-3 bg-white border border-slate-300 rounded-lg text-slate-900"
                         />
                       </div>

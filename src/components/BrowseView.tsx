@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { BaseEntity, ModuleType } from '../types';
-import { getScienceTaskUnits, matchesScienceTaskLevel, normalizeScienceTaskText } from '../utils/scienceTaskFilters';
+import { formatScienceTaskExecutionTime, getScienceTaskUnits, getScienceTaskYears, matchesScienceTaskLevel, normalizeScienceTaskText } from '../utils/scienceTaskFilters';
 import { api } from '../services/api';
 import { MODULE_OPTIONS, SPECIALIZED_FIELDS } from './SearchHero';
 import { MODULE_NAMES } from './admin/ModuleCrudView';
@@ -239,9 +239,10 @@ export const BrowseView: React.FC<BrowseViewProps> = ({
 
     // Sub-filters
     if (filterYear !== 'all') {
-      list = list.filter(r => 
+      list = list.filter(r =>
         String(r.recognitionYear || r.year || r.foundedYear || r.startYear || r.birthYear) === filterYear ||
-        (r.executionTime && r.executionTime.includes(filterYear))
+        (r.executionTime && r.executionTime.includes(filterYear)) ||
+        (selectedModule === 'science_tasks' && getScienceTaskYears(r).includes(filterYear))
       );
     }
 
@@ -1014,10 +1015,10 @@ export const BrowseView: React.FC<BrowseViewProps> = ({
                     className="bg-white rounded-xl border border-slate-200 p-4 shadow-xs space-y-3"
                   >
                     <div className="space-y-1.5">
-                      <div className="flex items-center justify-between text-[11px] text-slate-500 flex-wrap gap-1">
-                        <span className="font-mono text-teal-800 font-semibold">{item.code || item.field || 'CSDL'}</span>
+                      <div className="flex items-start justify-between text-[11px] text-slate-500 flex-wrap gap-2">
+                        <span className="font-mono text-teal-800 font-semibold shrink-0 whitespace-nowrap">{item.code || item.field || 'CSDL'}</span>
                         {item.managementLevel && (
-                          <span className="font-semibold text-teal-900 bg-teal-50 px-2 py-0.5 rounded border border-teal-200">
+                          <span className="font-semibold text-teal-900 bg-teal-50 px-2 py-0.5 rounded border border-teal-200 leading-snug">
                             {item.managementLevel}
                           </span>
                         )}
@@ -1047,7 +1048,7 @@ export const BrowseView: React.FC<BrowseViewProps> = ({
                           <>
                             <div><span className="text-slate-400">Cơ quan chủ trì:</span> <span className="font-medium text-slate-800">{item.leadOrganization || item.ownerName || '—'}</span></div>
                             <div><span className="text-slate-400">Chủ nhiệm đề tài:</span> <span className="font-semibold text-slate-900">{item.principalInvestigator || '—'}</span></div>
-                            <div><span className="text-slate-400">Thời gian:</span> <span className="font-mono text-slate-800">{item.executionTime || item.actualDuration || '18 tháng'}</span></div>
+                            <div><span className="text-slate-400">Thời gian:</span> <span className="font-mono text-slate-800">{formatScienceTaskExecutionTime(item, '—')}</span></div>
                             <div><span className="text-slate-400">Lĩnh vực:</span> <span className="text-teal-800 font-medium">{item.field || 'Đa ngành'}</span></div>
                             <div>
                               <span className="text-slate-400">Trạng thái:</span>{' '}
@@ -1115,7 +1116,7 @@ export const BrowseView: React.FC<BrowseViewProps> = ({
                         <th className="py-3 px-4 w-32">Cấp quản lý</th>
                         <th className="py-3 px-4 w-44">Cơ quan chủ trì</th>
                         <th className="py-3 px-4 w-40">Chủ nhiệm đề tài</th>
-                        <th className="py-3 px-4 w-36">Thời gian thực hiện</th>
+                        <th className="py-3 px-4 min-w-[185px]">Thời gian thực hiện</th>
                         <th className="py-3 px-4 w-36">Lĩnh vực</th>
                         <th className="py-3 px-4 min-w-[280px]">Tóm tắt đề tài</th>
                         <th className="py-3 px-3 w-20 text-center">Thao tác</th>
@@ -1287,8 +1288,8 @@ export const BrowseView: React.FC<BrowseViewProps> = ({
                               <td className="py-3 px-4 font-semibold text-slate-900">
                                 {item.principalInvestigator || '—'}
                               </td>
-                              <td className="py-3 px-4 font-mono text-[11px] text-slate-600">
-                                {item.executionTime || item.actualDuration || '18 tháng'}
+                              <td className="py-3 px-4 font-mono text-[11px] text-slate-600 leading-snug">
+                                {formatScienceTaskExecutionTime(item, '—')}
                               </td>
                               <td className="py-3 px-4 text-slate-700">
                                 {item.field || '—'}

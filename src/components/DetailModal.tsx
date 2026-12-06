@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { BaseEntity, EntityRelationship, User, ModuleType } from '../types';
 import { api } from '../services/api';
+import { formatScienceTaskExecutionTime } from '../utils/scienceTaskFilters';
 import { 
   X, 
   ExternalLink, 
@@ -460,7 +461,7 @@ Tra cứu trực tuyến tại Cổng thông tin KH&CN Thành phố.
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 p-3.5 gap-1 hover:bg-slate-50/50">
                     <span className="font-semibold text-slate-500">Thời gian thực hiện:</span>
-                    <span className="sm:col-span-2 font-mono text-slate-700">{safeDisplayValue(entity.executionTime ?? entity.actualDuration)}</span>
+                    <span className="sm:col-span-2 font-mono text-slate-700">{formatScienceTaskExecutionTime(entity, 'Chưa cập nhật')}</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 p-3.5 gap-1 hover:bg-slate-50/50">
                     <span className="font-semibold text-slate-500">Lĩnh vực:</span>
